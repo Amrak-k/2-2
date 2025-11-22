@@ -1,0 +1,593 @@
+/* Стили для навигации */
+.nav-link {
+    color: white;
+    font-weight: 450;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.navbar-nav {
+    width: 100%;
+    justify-content: center;
+}
+.navbar-toggler {
+    border: 1px solid white;
+    padding: 4px 8px;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: rgba(26, 62, 62, 0.95);
+        padding: 20px;
+        margin-top: 10px;
+        border-radius: 10px;
+    }
+    
+    .navbar-nav {
+        text-align: center;
+    }
+    
+    .nav-item {
+        margin: 10px 0;
+    }
+    
+    .navbar .btn {
+        display: block;
+        margin: 15px auto 0 auto;
+        width: 200px;
+    }
+}
+/* Стили для формы бронирования */
+.booking-form-container {
+    background: rgba(0,0,0,0.4);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 800px;
+}
+
+.booking-input {
+    font-size: 0.9rem;
+    border: 1px solid rgb(255, 255, 255);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    height: 38px;
+}
+
+.booking-input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.booking-input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgb(255, 255, 255);
+    color: white;
+}
+
+/* Кастомные стрелочки для select (Участники) */
+select.booking-input {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+    padding-right: 35px;
+}
+
+
+
+/* Для Firefox */
+@-moz-document url-prefix() {
+    select.booking-input {
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+        background-color: white;
+    }
+}
+
+/* Стили для выпадающего списка */
+.booking-input option {
+    background: #1A3E3E;
+    color: white;
+}
+
+/* Стили для кнопки */
+.booking-btn {
+    background-color: white;
+    color: #1A3E3E;
+    border: none;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.booking-btn:hover {
+    background-color: #f8f9fa;
+    color: #1A3E3E;
+}
+/* информация 2блок*/
+/* Стили для аккордеона */
+.custom-accordion .accordion-item {
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    background: white;
+}
+
+.custom-accordion .accordion-button {
+    background-color: white;
+    color: #1A3E3E;
+    font-weight: 700;
+    font-size: 1.3rem;
+    padding: 20px 25px;
+    border: none;
+}
+
+.custom-accordion .accordion-button:not(.collapsed) {
+    background-color: #1A3E3E;
+    color: white;
+    box-shadow: none;
+}
+
+.custom-accordion .accordion-button:focus {
+    box-shadow: none;
+    border-color: #1A3E3E;
+}
+
+.custom-accordion .accordion-button::after {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+    transform: rotate(0deg);
+    transition: transform 0.2s ease;
+}
+
+.custom-accordion .accordion-button:not(.collapsed)::after {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+    transform: rotate(180deg);
+}
+
+.custom-accordion .accordion-body {
+    padding: 25px;
+    background-color: white;
+}
+
+.custom-accordion .accordion-body h5 {
+    color: #1A3E3E;
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.custom-accordion .accordion-body p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* Стили для фотографий */
+.photo-stack-1 {
+    top: 30%;
+    left: 50%;
+    transform: translate(-60%, -35%) rotate(-5deg);
+    z-index: 1;
+    width: 280px;
+}
+
+.photo-stack-2 {
+    top: 40%;
+    left: 40%;
+    transform: translate(-20%, -20%) rotate(5deg);
+    z-index: 2;
+    width: 280px;
+}
+
+.photo-frame {
+    border-radius: 20px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.simple-accordion {
+    width: 100%;
+}
+
+.accordion-item {
+    background: white;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 0;
+}
+
+.accordion-item.first-item {
+    border-radius: 10px 10px 0 0;
+    border-bottom: none;
+}
+
+.accordion-item.middle-item {
+    border-radius: 0;
+    border-bottom: none;
+}
+
+.accordion-item.last-item {
+    border-radius: 0 0 10px 10px;
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 20px;
+    background: white;
+    color: #1A3E3E;
+    border: none;
+    text-align: left;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    padding-right: 50px;
+    margin: 0;
+}
+
+.accordion-item.first-item .accordion-header {
+    border-radius: 10px 10px 0 0;
+}
+
+.accordion-item.last-item .accordion-header {
+    border-radius: 0;
+}
+
+.accordion-item.last-item .accordion-header.active {
+    border-radius: 0;
+}
+
+.accordion-header::after {
+    content: '';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231A3E3E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 0.3s;
+}
+
+.accordion-header.active::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.accordion-content {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: white;
+    border: none;
+}
+
+.accordion-content.active {
+    padding: 25px;
+    max-height: 1000px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.accordion-item.first-item .accordion-content.active {
+    border-radius: 0 0 0 0;
+}
+
+.accordion-item.middle-item .accordion-content.active {
+    border-radius: 0;
+}
+
+.accordion-item.last-item .accordion-content.active {
+    border-radius: 0 0 10px 10px;
+}
+
+.accordion-content h5 {
+    color: #1A3E3E;
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.accordion-content p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+.leaf-image {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: 200px;
+}
+
+.leaf-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leaf-image:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
+
+.custom-btn {
+  background-color: #1A3E3E;
+  border-color: #1A3E3E;
+  color: white;
+  padding: 10px 30px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+  background-color: #152f2f;
+  border-color: #152f2f;
+  color: white;
+  transform: translateY(-2px);
+}
+.leaf-image {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: 200px;
+}
+
+.leaf-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leaf-image:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
+
+.custom-btn {
+  background-color: #1A3E3E;
+  border-color: #1A3E3E;
+  color: white;
+  padding: 10px 30px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+  background-color: #152f2f;
+  border-color: #152f2f;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/*Слайдеры*/
+.custom-card {
+  position: relative;
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin: 0 auto;
+}
+
+.custom-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.299);
+  padding: 15px 20px;
+  border-radius: 12px;
+  width: 85%;
+  text-align: center;
+  backdrop-filter: blur(5px);
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.custom-btn {
+  background-color: #1A3E3E;
+  border-color: #1A3E3E;
+  color: white;
+  padding: 12px 40px;
+  font-weight: 500;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+  background-color: #152f2f;
+  border-color: #152f2f;
+  color: rgb(255, 248, 248);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(26, 62, 62, 0.3);
+}
+
+/* Стили для карусели */
+.carousel-indicators {
+  bottom: -50px;
+}
+
+.carousel-indicators button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #1A3E3E;
+  opacity: 0.5;
+}
+
+.carousel-indicators button.active {
+  opacity: 1;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 50px;
+  height: 50px;
+  background: rgba(26, 62, 62, 0.7);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.8;
+}
+
+/* Стрелочки ближе друг к другу */
+.carousel-control-prev {
+  left: 10px;
+}
+
+.carousel-control-next {
+  right: 10px;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  opacity: 1;
+  background: #1A3E3E;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .carousel-control-prev {
+    left: 5px;
+  }
+  
+  .carousel-control-next {
+    right: 5px;
+  }
+  
+  .custom-card {
+    width: 100% !important;
+    max-width: 350px;
+    height: 400px;
+  }
+  
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 40px;
+    height: 40px;
+  }
+}
+/*стоимость и информация*/
+.leaf-image {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: 200px;
+}
+
+.leaf-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leaf-image:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
+
+.custom-btn {
+  background-color: #1A3E3E;
+  border-color: #1A3E3E;
+  color: white;
+  padding: 10px 30px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+  background-color: #152f2f;
+  border-color: #152f2f;
+  color: white;
+  transform: translateY(-2px);
+}
+.custom-btn {
+  background-color: #1A3E3E;
+  border-color: #1A3E3E;
+  color: white;
+  padding: 10px 30px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+/*табы*/
+.nav-tabs .nav-link {
+  color: #202020; 
+}
+.nav-tabs .nav-link:hover {
+  color: #1A3E3E;
+}
+/*галерея*/
+.custom-btn {
+  background-color: #1A3E3E;
+  border-color: #1A3E3E;
+  color: white;
+  padding: 10px 20px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.custom-btn:hover {
+  background-color: #152f2f;
+  border-color: #152f2f;
+  color: white;
+  transform: translateY(-2px);
+}
+.custom-btn {
+    background-color: #1A3E3E;
+    border-color: #1A3E3E;
+    color: #fff;
+}
+.custom-btn:hover {
+    background-color: #163431;
+    border-color: #163431;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 250px; 
+    object-fit: cover;
+    border-radius: 8px; 
+}

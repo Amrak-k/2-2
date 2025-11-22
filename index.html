@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>РумТибет</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="index.css">
+<style>
+body {
+  font-family: Arial, sans-serif;
+}
+</style>
+</head>
+<body>
+<!-- Первый блок с фоном и навигацией -->
+<section id="home" style="background-image: url('Rectangle 8.jpg'); background-size: cover; background-position: center; padding: 150px 0 100px; color: white; position: relative;">
+  
+  <!-- Навигация -->
+  <nav class="navbar navbar-expand-lg navbar-dark px-4" style="background: transparent; position: absolute; top: 0; left: 0; right: 0; z-index: 1000;">
+    <div class="container">
+      <a class="navbar-brand me-2" href="#"><img src="Frame 54.png"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Про гида</a></li>
+          <li class="nav-item"><a class="nav-link" href="#program">Программа тура</a></li>
+          <li class="nav-item"><a class="nav-link" href="#price">Стоимость</a></li>
+          <li class="nav-item"><a class="nav-link" href="#blog">Блог</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+        </ul>
+        <button class="btn ms-2" type="button" data-bs-toggle="modal" data-bs-target="#consultationModal" style="background-color: #1A3E3E; color: white; border: none;">Консультация</button>
+      </div>
+    </div>
+  </nav>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+ <!-- Контент -->
+<div class="container mt-auto mb-5">
+    <div class="row justify-content-start">
+      <div class="col-lg-8">
+        <!-- Заголовок -->
+        <h1 class="display-5 fw-bold mb-5">Насладись прогулкой в горах с командой единомышленников</h1>
+        
+        <!-- Форма -->
+        <div class="booking-form-container">
+          <div class="row justify-content-start align-items-end">
+            <!-- Локация -->
+            <div class="col-md-3 mb-3">
+              <input type="text" class="form-control booking-input" placeholder="Локация тура" />
+            </div>
+            
+            <!-- Дата рождения -->
+            <div class="col-md-3 mb-3">
+              <input type="date" class="form-control booking-input" 
+                     min="1920-01-01" 
+                     max="2010-12-31" />
+            </div>
+            
+            <!-- Участники -->
+            <div class="col-md-3 mb-3">
+              <select class="form-select booking-input">
+                <option value="" disabled selected>Участники</option>
+                <option value="1">1 человек</option>
+                <option value="2">2 человека</option>
+                <option value="3">3 человека</option>
+                <option value="4">4 человека</option>
+                <option value="5">5 человек</option>
+                <option value="6">6 человек</option>
+                <option value="7">7 человек</option>
+                <option value="8">8 человек</option>
+                <option value="9">9 человек</option>
+                <option value="10">10 человек</option>
+                <option value="10+">Более 10</option>
+              </select>
+            </div>
+<!-- Кнопка -->
+<div class="col-md-3 mb-3">
+<button class="btn booking-btn">
+Найти программу
+ </button>
+</div>
+<!-- Модальное окно после заполнения формы -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color: #1A3E3E; color: white;">
+        <h5 class="modal-title" id="successModalLabel">🎉 Отлично!</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div class="mb-4">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="#1A3E3E" style="margin-bottom: 15px;">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+          <h6 class="text-warning">Ваша заявка принята!</h6>
+        </div>
+        <p class="mb-3">Мы уже подбираем для вас лучшие программы по выбранным параметрам.</p>
+        <div class="alert alert-light border" style="background-color: #f8f9fa;">
+          <small class="text-muted">
+            <strong>Что дальше?</strong><br>
+            Наш менеджер свяжется с вами в течение 30 минут для уточнения деталей
+          </small>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn" style="background-color: #1A3E3E; color: white;" data-bs-dismiss="modal">Понятно</button>
+        <a href="#program" class="btn btn-outline-secondary" data-bs-dismiss="modal">Смотреть другие программы</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Находим кнопку "Найти программу" и форму
+  const findProgramBtn = document.querySelector('.booking-btn');
+  const bookingForm = document.querySelector('.booking-form-container');
+  
+  if (findProgramBtn && bookingForm) {
+    findProgramBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      // Проверяем заполнены ли обязательные поля
+      const locationInput = document.querySelector('input[placeholder="Локация тура"]');
+      const dateInput = document.querySelector('input[type="date"]');
+      const participantsSelect = document.querySelector('select.booking-input');
+      
+      let isFormValid = true;
+      
+      // Проверка локации
+      if (!locationInput.value.trim()) {
+        locationInput.style.borderColor = 'red';
+        isFormValid = false;
+      } else {
+        locationInput.style.borderColor = '';
+      }
+      
+      // Проверка даты
+      if (!dateInput.value) {
+        dateInput.style.borderColor = 'red';
+        isFormValid = false;
+      } else {
+        dateInput.style.borderColor = '';
+      }
+      
+      // Проверка участников
+      if (!participantsSelect.value) {
+        participantsSelect.style.borderColor = 'red';
+        isFormValid = false;
+      } else {
+        participantsSelect.style.borderColor = '';
+      }
+      
+      // Если форма заполнена, показываем модальное окно
+      if (isFormValid) {
+        const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+        successModal.show();
+        
+        // Очищаем форму после успешной отправки
+        locationInput.value = '';
+        dateInput.value = '';
+        participantsSelect.value = '';
+      } else {
+        // Показываем сообщение об ошибке
+        alert('Пожалуйста, заполните все поля формы!');
+      }
+    });
+  }
+});
+</script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+<!-- О нашем походе -->
+<section id="about" class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Блок с наложенными фотографиями -->
+      <div class="col-md-6 mb-4 mb-md-0 position-relative" style="height: 400px;">
+        <div class="position-absolute" style="top: 30%; left: 50%; transform: translate(-60%, -35%); z-index: 1;">
+          <div style="border-radius: 20px; overflow: hidden; width: 280px;">
+            <img src="горы.png" class="img-fluid rounded-3" />
+          </div>
+        </div>
+        <div class="position-absolute" style="top: 40%; left: 40%; transform: translate(-20%, -20%); z-index: 2;">
+          <div style="border-radius: 10px; overflow: hidden; width: 280px;">
+            <img src="о нашем походе.png" class="img-fluid rounded-3" />
+          </div>
+        </div>
+      </div>
+      
+      <!-- Блок с аккордеоном -->
+      <div class="col-md-6">
+        <div class="simple-accordion">
+          <!-- Аккордеон 1 -->
+          <div class="accordion-item first-item">
+            <button class="accordion-header">
+              О нашем походе
+            </button>
+            <div class="accordion-content">
+              <h5>Присоединяйтесь к традициям, которые мы создаем с 2005 года</h5> 
+              <p>Все началось с небольшой группы энтузиастов, которые верили, что горы могут изменить жизнь. За годы мы выросли в сообщество единомышленников, но сохранили дух первооткрывателей. Каждый новый сезон — это продолжение истории, которую мы пишем вместе с нашими туристами.</p>
+            </div>
+          </div>
+          
+          <!-- Аккордеон 2 -->
+          <div class="accordion-item middle-item">
+            <button class="accordion-header">
+              Наши гиды
+            </button>
+            <div class="accordion-content">
+              <h5>Путешествуйте с теми, кто знает горы как свои пять пальцев</h5>
+              <p>Каждый наш гид — это не просто профессионал с сертификатами, а настоящий проводник в мир гор. Они выросли у подножия этих вершин и с детства изучали каждую тропу. Их знания передаются из поколения в поколение, а любовь к горам — это то, что они дарят каждому участнику похода.</p>
+            </div>
+          </div>
+          
+          <!-- Аккордеон 3 -->
+          <div class="accordion-item last-item">
+            <button class="accordion-header">
+              Безопасность в приоритете
+            </button>
+            <div class="accordion-content">
+              <h5>Исследуйте мир с уверенностью и комфортом</h5>
+              <p>Мы используем только сертифицированное снаряжение от проверенных производителей и регулярно обновляем его. Наши процедуры безопасности отрабатываются до автоматизма — от организации биваков до действий в непредвиденных ситуациях. Ваше приключение должно быть не только незабываемым, но и предсказуемо безопасным.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+    
+    accordionHeaders.forEach(header => {
+        header.addEventListener('click', function() {
+            const content = this.nextElementSibling;
+            const isActive = content.classList.contains('active');
+            
+            // Закрываем все аккордеоны
+            document.querySelectorAll('.accordion-content').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.accordion-header').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Открываем текущий, если он был закрыт
+            if (!isActive) {
+                content.classList.add('active');
+                this.classList.add('active');
+            }
+        });
+    });
+});
+</script>
+<section id="program" class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Текстовая часть -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <h6 class="text-warning mb-3" style="font-weight: normal;">наше предложение</h6>
+        <h2 class="mb-4 fw-bold">Лучшие программы для тебя</h2>
+        <p class="mb-4 text-muted">
+          Его корни уходят в один фрагмент классической латини 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латин из колледжа.
+        </p>
+        <ul class="list-unstyled mb-4">
+          <li class="d-flex align-items-start mb-3">
+            <div class="flex-shrink-0 me-3">
+              <img src="гид.svg" width="24" height="24" alt="Опытный гид">
+            </div>
+            <div>
+              <h6 class="mb-1 fw-semibold">Опытный гид</h6>
+              <p class="mb-0 text-muted">
+                Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.
+              </p>
+            </div>
+          </li>
+          
+          <li class="d-flex align-items-start mb-3">
+            <div class="flex-shrink-0 me-3">
+              <img src="безопасность.svg" width="24" height="24" alt="Безопасный поход">
+            </div>
+            <div>
+              <h6 class="mb-1 fw-semibold">Безопасный поход</h6>
+              <p class="mb-0 text-muted">
+                Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.
+              </p>
+            </div>
+          </li>
+          
+          <li class="d-flex align-items-start mb-3">
+            <div class="flex-shrink-0 me-3">
+              <img src="цены.svg" width="24" height="24" alt="Лояльные цены">
+            </div>
+            <div>
+              <h6 class="mb-1 fw-semibold">Лояльные цены</h6>
+              <p class="mb-0 text-muted">
+                Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.
+              </p>
+            </div>
+          </li>
+        </ul>
+        <a href="#" class="btn custom-btn">Смотреть предложения</a>
+      </div>
+      
+      <!-- Блок с изображениями -->
+      <div class="col-md-6">
+        <div class="row g-3">
+          <!-- Первая строка -->
+          <div class="col-6">
+            <div class="leaf-image shadow">
+              <img src="блок 3 1.png" 
+                   class="img-fluid" alt="Горный пейзаж">
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="leaf-image shadow">
+              <img src="блок 3 3.png" 
+                   class="img-fluid" alt="Лесной пейзаж">
+            </div>
+          </div>
+          <!-- Вторая строка -->
+          <div class="col-6">
+            <div class="leaf-image shadow">
+              <img src="блок 3 2.png" 
+                   class="img-fluid" alt="Озеро в горах">
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="leaf-image shadow">
+              <img src="блок 3 4.png" 
+                   class="img-fluid" alt="Походная палатка">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Заголовки -->
+<section id="price" class="py-5">
+  <div class="container text-center">
+    <h6 class="text-warning mb-2" style="font-weight: normal;">по версии отдыхающих</h6>
+    <h2 class="mb-4 fw-bold">Популярные направления</h2>
+    
+    <!-- Слайдер -->
+    <div id="directionsCarousel" class="carousel slide" data-bs-ride="carousel">
+      <!-- Индикаторы -->
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#directionsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#directionsCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#directionsCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      
+      <!-- Слайды -->
+      <div class="carousel-inner">
+        <!-- Слайд 1 -->
+        <div class="carousel-item active">
+          <div class="d-flex justify-content-center">
+            <div class="card custom-card" style="width: 379px; height: 493px;">
+              <img src="озеро.png" class="card-img-top" alt="Озеро возле гор" />
+              <div class="overlay">
+                <h5 class="title mb-2">Озеро возле гор</h5>
+                <p class="description mb-2">романтическое приключение</p>
+                <p class="price mb-0 fw-semibold">480 $</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Слайд 2 -->
+        <div class="carousel-item">
+          <div class="d-flex justify-content-center">
+            <div class="card custom-card" style="width: 379px; height: 493px;">
+              <img src="ночн горы.png" class="card-img-top" alt="Ночь в горах" />
+              <div class="overlay">
+                <h5 class="title mb-2">Ночь в горах</h5>
+                <p class="description mb-2">в компании друзей</p>
+                <p class="price mb-0 fw-semibold">500 $</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Слайд 3 -->
+        <div class="carousel-item">
+          <div class="d-flex justify-content-center">
+            <div class="card custom-card" style="width: 379px; height: 493px;">
+              <img src="солнц гора.png" class="card-img-top" alt="Йога в горах" />
+              <div class="overlay">
+                <h5 class="title mb-2">Йога в горах</h5>
+                <p class="description mb-2">для тех, кто заботится о себе</p>
+                <p class="price mb-0 fw-semibold">230 $</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Кнопки навигации -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#directionsCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Предыдущий</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#directionsCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Следующий</span>
+      </button>
+    </div>
+    
+    <!-- Кнопка -->
+    <div class="mt-4">
+      <a href="#" class="btn custom-btn">Рейтинг направлений</a>
+    </div>
+  </div>
+</section>
+</style>
+<!-- Блог -->
+<section id="blog" class="py-5">
+  <div class="container text-center">
+    <h6 class="text-warning mb-2" style="font-weight: normal;">делимся впечатлениями</h6>
+    <h2 class="text-center mb-4 fs-2 fw-bold">Блог о путешествиях</h2>
+    <ul class="nav nav-tabs justify-content-center mb-4" id="myTab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="moments-tab" data-bs-toggle="tab" data-bs-target="#moments" type="button" role="tab" aria-controls="moments" aria-selected="true">Запечатленные моменты</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="backpack-tab" data-bs-toggle="tab" data-bs-target="#backpack" type="button" role="tab" aria-controls="backpack" aria-selected="false">Истории из рюкзака</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="mountains-tab" data-bs-toggle="tab" data-bs-target="#mountains" type="button" role="tab" aria-controls="mountains" aria-selected="false">Мои первые горы</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="diaries-tab" data-bs-toggle="tab" data-bs-target="#diaries" type="button" role="tab" aria-controls="diaries" aria-selected="false">Дневники туристов</button>
+      </li>
+    </ul>
+    <div class="tab-content" id="myTabContent">
+      <!-- Первая вкладка -->
+      <div class="tab-pane fade show active" id="moments" role="tabpanel" aria-labelledby="moments-tab">
+        <div class="card mb-3 shadow" style="border-radius: 10px;">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="восход.jpg" class="img-fluid rounded-start" style="border-radius: 10px 0 0 10px;" />
+            </div>
+            <div class="col-md-8 p-3">
+              <h5>Что запомнилось навсегда</h5>
+              <p>В каждом походе есть моменты, которые остаются в памяти навсегда...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Вторая вкладка -->
+      <div class="tab-pane fade" id="backpack" role="tabpanel" aria-labelledby="backpack-tab">
+        <div class="card mb-3 shadow" style="border-radius: 10px;">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="рюкзак.jpg" class="img-fluid rounded-start" style="border-radius: 10px 0 0 10px;" />
+            </div>
+            <div class="col-md-8 p-3">
+              <h5>Истории из рюкзака</h5>
+              <p>Моменты, которые делают путешествия особенными...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Третья вкладка -->
+      <div class="tab-pane fade" id="mountains" role="tabpanel" aria-labelledby="mountains-tab">
+        <div class="card mb-3 shadow" style="border-radius: 10px;">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="поход.jpg" class="img-fluid rounded-start" style="border-radius: 10px 0 0 10px;" />
+            </div>
+            <div class="col-md-8 p-3">
+              <h5>Мои первые горы</h5>
+              <p>Первое восхождение на вершину и ощущения...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Четвертая вкладка -->
+      <div class="tab-pane fade" id="diaries" role="tabpanel" aria-labelledby="diaries-tab">
+        <div class="card mb-3 shadow" style="border-radius: 10px;">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="пейзаж.jpg" class="img-fluid rounded-start" style="border-radius: 10px 0 0 10px;" />
+            </div>
+            <div class="col-md-8 p-3">
+              <h5>Дневники туристов</h5>
+              <p>Записи и воспоминания о путешествиях...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <button class="custom-btn" disabled>Другие материалы</button>
+    </div>
+  </div>
+</section>
+<!-- Раздел с галереей -->
+<section id="contacts" class="py-5 text-center">
+  <h6 class="text-warning mb-2" style="font-weight: normal;">фото-отсчет</h6>
+  <h2 class="mb-4 fw-bold">Делимся впечатлениями</h2>
+  <div class="container">
+    <div class="row g-3 justify-content-center">
+      <!-- Первая строка изображений -->
+      <div class="col-12 col-md-4">
+        <img src="фотограф.png" class="img-fluid rounded gallery-img" alt="Изображение 1" />
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="фото.png" class="img-fluid rounded gallery-img" alt="Изображение 2" />
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="парусник.png" class="img-fluid rounded gallery-img" alt="Изображение 3" />
+      </div>
+    </div>
+    <div class="row g-3 justify-content-center mt-3">
+      <!-- Вторая строка изображений -->
+      <div class="col-12 col-md-4">
+        <img src="лодки.png" class="img-fluid rounded gallery-img" alt="Изображение 4" />
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="равнина.png" class="img-fluid rounded gallery-img" alt="Изображение 5" />
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="книга.png" class="img-fluid rounded gallery-img" alt="Изображение 6" />
+      </div>
+    </div>
+    <!-- Кнопка -->
+    <div class="mt-4">
+      <a href="#" class="btn custom-btn">Наш Pinterest</a>
+    </div>
+  </div>
+</section>
+<!-- Подписка -->
+<section id="contacts" class="py-4 bg-dark text-white">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-3 mb-md-0">
+        <h4>Получайте полезные рассылки о путешествиях</h4>
+      </div>
+      <div class="col-md-4 mb-3 mb-md-0">
+        <input type="email" class="form-control" placeholder="Введите e-mail адрес" />
+      </div>
+      <div class="col-md-2 text-center">
+        <button class="btn custom-btn">Подписаться на новости</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.custom-btn {
+  background-color: #1A3E3E;
+  border-color: #1A3E3E;
+  color: white;
+  padding: 10px 20px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.custom-btn:hover {
+  background-color: #152f2f;
+  border-color: #152f2f;
+  color: white;
+  transform: translateY(-2px);
+}
+</style>
+<!--Уведомление-->
+<div class="modal fade show" id="welcomeModal" tabindex="-1" aria-labelledby="welcomeModalLabel" aria-modal="true" role="dialog" style="display: block; padding-right: 17px;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color: #1A3E3E; color: white;">
+        <h5 class="modal-title" id="welcomeModalLabel">🏔️ Добро пожаловать в РумТибет!</h5>
+        <button type="button" class="btn-close btn-close-white" onclick="closeWelcomeModal()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="mb-3">Мы рады видеть вас на нашем сайте! Откройте для себя удивительный мир горных походов.</p>
+        <button class="btn" style="background-color: #1A3E3E; color: white;" onclick="closeWelcomeModal()">Начать путешествие</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show" id="modalBackdrop"></div>
+<script>
+function closeWelcomeModal() {
+  const modal = document.getElementById('welcomeModal');
+  const backdrop = document.getElementById('modalBackdrop');
+  
+  modal.style.display = 'none';
+  backdrop.style.display = 'none';
+  
+  // Убираем атрибуты для доступности
+  modal.removeAttribute('aria-modal');
+  modal.removeAttribute('role');
+}
+</script>
+
+<!-- Подвал -->
+<footer class="py-4 bg-dark text-white-50">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <h5>Компания «РумТибет»</h5>
+        <p>Его корни уходят в один фрагмент классической латыньи 45 года н.э., то есть более двух тысячелетий назад, Ричард МакЛинток, профессор латин из колледжа Хэмпден-Сидней.</p>
+        <p>info@domain.com</p>
+        <p>+7 (123) 456-78-90</p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Наши услуги</h5>
+        <ul>
+          <li><a href="#" class="text-decoration-none text-white-50">Прогулки в горы летом</a></li>
+          <li><a href="#" class="text-decoration-none text-white-50">Зимние походы в горы</a></li>
+          <li><a href="#" class="text-decoration-none text-white-50">Посещение храмов в горах</a></li>
+          <li><a href="#" class="text-decoration-none text-white-50">Экстремальные виды туризма</a></li>
+          <li><a href="#" class="text-decoration-none text-white-50">Походы в джунглях Амазонии</a></li>
+          <li><a href="#" class="text-decoration-none text-white-50">Поездка в Африку</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Важно для путешествий</h5>
+        <ul>
+          <li>Как собрать в долгий поход?</li>
+          <li>Жизненно важные предметы для похода</li>
+          <li>Медицинская страховка, гарантии безопасности</li>
+          <li>Если вы врач - загляните сюда</li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-center mt-3">
+      <small>&copy; ИП Константинопольский К.К., 2023</small>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
